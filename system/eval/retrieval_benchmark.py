@@ -1,25 +1,23 @@
 """
 File Name: retrieval_benchmark.py
-Purpose: Measure how well SANDI search finds the right resource for a question (EVAL-001)
+Purpose: Measure how well SANDI search finds the right resource for a question
+         (EVAL-001), and compare meaning-only with location-aware search (GEO-001)
 Goals:
 - Load labeled test questions, each with the resource ID(s) that should be found
-- Rank every resource for every question
+- Rank every resource for every question, with each search method
 - Score the ranking with Hit@1, Hit@3 and MRR, overall and per question type
-- Write a Markdown report
+- Write a Markdown report that compares the methods side by side
 Run:
     python -m system.eval.retrieval_benchmark
 Architecture Decision:
-The scoring takes any ranker (a function: question -> ranked resource IDs). Today it scores
-meaning-only (semantic) search. GEO-001 can plug in a location-aware ranker and compare both
-on the same questions.
+The scoring takes any ranker (a function: question -> ranked resource IDs), so both search
+methods are scored the same way on the same questions
 """
 import argparse
-import contextlib
-import io
 import json
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, time
 from pathlib import Path
 from typing import Literal
 
@@ -27,9 +25,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from system.config import settings
 from system.models.resources import (
-    SD_MAX_LATITUDE, SD_MAX_LONGITUDE, SD_MIN_LATITUDE, SD_MIN_LONGITUDE, Resource,
+    SD_MAX_LATITUDE, SD_MAX_LONGITUDE, SD_MIN_LATITUDE, SD_MIN_LONGITUDE, Resource, Weekday,
 )
-from system.resources.resource_text import resource_to_knowledge_item
 
 EVAL_DIR = Path(__file__).parent.parent.parent / "data" / "eval"
 DEFAULT_QUESTIONS = EVAL_DIR / "retrieval_benchmark.json"
@@ -40,12 +37,20 @@ QUESTION_TYPES: tuple[str, ...] = ("direct", "informal", "geographic", "constrai
 
 
 class UserLocation(BaseModel):
-    """Where the person is. Meaning-only search ignores it; GEO-001 will use it."""
+    """Where the person is. Meaning-only search ignores it; location-aware search uses it."""
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     place: str
     latitude: float = Field(ge=SD_MIN_LATITUDE, le=SD_MAX_LATITUDE)
     longitude: float = Field(ge=SD_MIN_LONGITUDE, le=SD_MAX_LONGITUDE)
+
+
+class NeededAt(BaseModel):
+    """When the person needs help. Meaning-only search ignores it; location-aware search uses it."""
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    day: Weekday
+    time: time
 
 
 class BenchmarkQuestion(BaseModel):
@@ -56,6 +61,7 @@ class BenchmarkQuestion(BaseModel):
     question: str = Field(min_length=1)
     expected_ids: tuple[str, ...] = Field(min_length=1)  #any of these counts as a correct answer
     user_location: UserLocation | None = None
+    needed_at: NeededAt | None = None
 
 
 @dataclass
@@ -132,67 +138,84 @@ def run_benchmark(questions: list[BenchmarkQuestion], ranker: Ranker) -> list[Qu
     return [QuestionResult(question, ranker(question)) for question in questions]
 
 
-def build_semantic_ranker(resources: list[Resource], model_name: str | None = None) -> Ranker:
-    """Meaning-only search: the existing EmbeddingService + VectorDatabase, nothing else."""
+def build_rankers(resources: list[Resource], model_name: str | None = None) -> dict[str, Ranker]:
+    """
+    Both search methods, sharing one embedding model and one index:
+    - "semantic": meaning only (EVAL-001 baseline)
+    - "spatial": meaning + distance + open when needed (GEO-001)
+    """
     #Imported here so the scoring code and its tests do not need to load the embedding model
     from system.rag.embeddings import EmbeddingService
-    from system.rag.vector_db import VectorDatabase
+    from system.rag.spatial_retrieval import SpatialRetrieval
 
-    embedding_service = EmbeddingService(model_name)
-    vector_db = VectorDatabase()
-    items = [resource_to_knowledge_item(resource) for resource in resources]
-    with contextlib.redirect_stdout(io.StringIO()):  #VectorDatabase prints debug lines
-        vector_db.add(items, embedding_service.embed_documents([item.summary for item in items]))
+    search = SpatialRetrieval(resources, EmbeddingService(model_name))
 
-    def rank(question: BenchmarkQuestion) -> list[str]:
-        query_vector = embedding_service.embed_query(question.question)
-        with contextlib.redirect_stdout(io.StringIO()):
-            #Rank every resource (not just top-k) so MRR is exact
-            results = vector_db.search(query_vector, top_k=vector_db.count())
-        return [result.items.id for result in results]
+    def semantic(question: BenchmarkQuestion) -> list[str]:
+        ranked = search.rank(question.question, use_location=False, use_hours=False)
+        return [item.resource.id for item in ranked]
 
-    return rank
+    def spatial(question: BenchmarkQuestion) -> list[str]:
+        location, needed = question.user_location, question.needed_at
+        ranked = search.rank(
+            question.question,
+            latitude=location.latitude if location else None,
+            longitude=location.longitude if location else None,
+            day=needed.day if needed else None,
+            at=needed.time if needed else None,
+        )
+        return [item.resource.id for item in ranked]
+
+    return {"semantic": semantic, "spatial": spatial}
 
 
 """
 Writing output
 """
-def write_report(results: list[QuestionResult], output_path: Path, ranker_name: str,
+def write_report(results: dict[str, list[QuestionResult]], output_path: Path, model_name: str,
                  questions_file: str, resources_file: str) -> None:
+    """results: one list of QuestionResult per search method, e.g. {"semantic": [...], "spatial": [...]}"""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    scores = score_by_type(results)
+    methods = list(results)
     lines = [
         "# Retrieval Benchmark Report",
         "",
         "**Synthetic data:** made-up questions and made-up resources. These numbers test the",
         "search code; they are not findings about real services or real users.",
         "",
-        f"- Ranker: {ranker_name}",
+        f"- Search methods: {', '.join(methods)}",
+        f"- Embedding model: {model_name}",
         f"- Questions: `{questions_file}`",
         f"- Resources: `{resources_file}`",
         f"- Date: {date.today().isoformat()}",
         "",
         "## Scores",
         "",
-        "| Question type | Questions | Hit@1 | Hit@3 | MRR |",
-        "|---|---|---|---|---|",
+        "| Question type | Questions | Method | Hit@1 | Hit@3 | MRR |",
+        "|---|---|---|---|---|---|",
     ]
-    for name, values in scores.items():
-        lines.append(f"| {name} | {values['questions']} | {values['hit@1']:.2f} "
-                     f"| {values['hit@3']:.2f} | {values['mrr']:.2f} |")
+    by_method = {method: score_by_type(method_results) for method, method_results in results.items()}
+    for question_type in ("all",) + QUESTION_TYPES:
+        for method in methods:
+            values = by_method[method][question_type]
+            lines.append(f"| {question_type} | {values['questions']} | {method} | {values['hit@1']:.2f} "
+                         f"| {values['hit@3']:.2f} | {values['mrr']:.2f} |")
+
+    rank_headers = " | ".join(f"Rank ({method})" for method in methods)
     lines += ["", "## Every question", "",
-              "| ID | Type | Question | Expected | Rank of first correct | Top 3 |",
-              "|---|---|---|---|---|---|"]
-    for result in results:
-        rank = result.first_correct_rank
-        lines.append(f"| {result.question.id} | {result.question.type} | {result.question.question} "
-                     f"| {', '.join(result.question.expected_ids)} | {rank if rank else 'not found'} "
-                     f"| {', '.join(result.ranked_ids[:3])} |")
+              "Rank = position of the first correct resource (1 = top).", "",
+              f"| ID | Type | Question | Expected | {rank_headers} | Top 3 ({methods[-1]}) |",
+              "|---|---|---|---|" + "---|" * len(methods) + "---|"]
+    for index, question in enumerate(results[methods[0]]):
+        ranks = " | ".join(str(results[method][index].first_correct_rank or "not found")
+                           for method in methods)
+        top3 = ", ".join(results[methods[-1]][index].ranked_ids[:3])
+        lines.append(f"| {question.question.id} | {question.question.type} | {question.question.question} "
+                     f"| {', '.join(question.question.expected_ids)} | {ranks} | {top3} |")
     output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score SANDI search on the labeled test questions.")
+    parser = argparse.ArgumentParser(description="Score and compare SANDI search methods on the labeled test questions.")
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
     parser.add_argument("--resources", type=Path, default=DEFAULT_RESOURCES)
     parser.add_argument("--model", default=None, help=f"embedding model (default: {settings.EMBEDDING_MODEL})")
@@ -203,15 +226,16 @@ def main() -> None:
     questions = load_questions(args.questions)
     resources = load_resources(args.resources)
     model_name = args.model or settings.EMBEDDING_MODEL
-    results = run_benchmark(questions, build_semantic_ranker(resources, model_name))
+    results = {method: run_benchmark(questions, ranker)
+               for method, ranker in build_rankers(resources, model_name).items()}
 
     report_path = args.output_dir / "retrieval_benchmark_report.md"
-    write_report(results, report_path, f"semantic only ({model_name})",
-                 str(args.questions), str(args.resources))
+    write_report(results, report_path, model_name, str(args.questions), str(args.resources))
 
-    for name, values in score_by_type(results).items():
-        print(f"{name:<11} n={values['questions']:<3} Hit@1={values['hit@1']:.2f} "
-              f"Hit@3={values['hit@3']:.2f} MRR={values['mrr']:.2f}")
+    for method, method_results in results.items():
+        for name, values in score_by_type(method_results).items():
+            print(f"{method:<9} {name:<11} n={values['questions']:<3} Hit@1={values['hit@1']:.2f} "
+                  f"Hit@3={values['hit@3']:.2f} MRR={values['mrr']:.2f}")
     print(f"Report: {report_path}")
 
 

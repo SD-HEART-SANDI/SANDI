@@ -4,7 +4,7 @@ Purpose: Unit tests for the retrieval benchmark (EVAL-001)
 Goals:
 - Hit@1, Hit@3 and MRR are calculated correctly
 - The question set is well formed: 20-30 questions, all four types, every answer ID exists
-- The benchmark runs and writes a report (with a fake ranker, so no model download)
+- The benchmark runs and writes a comparison report (with fake rankers, so no model download)
 """
 from collections import Counter
 
@@ -117,8 +117,19 @@ def test_run_benchmark_with_fake_ranker(tmp_path):
     results = run_benchmark(questions, perfect)
     assert score(results) == {"questions": len(questions), "hit@1": 1.0, "hit@3": 1.0, "mrr": 1.0}
 
+    #Worst ranker: reverses the perfect order
+    worst = run_benchmark(questions, lambda question: list(reversed(perfect(question))))
+
     report = tmp_path / "report.md"
-    write_report(results, report, "perfect (test)", "questions.json", "resources.json")
+    write_report({"perfect": results, "worst": worst}, report, "fake (test)",
+                 "questions.json", "resources.json")
     text = report.read_text()
     assert "Synthetic data" in text
-    assert f"| all | {len(questions)} | 1.00 | 1.00 | 1.00 |" in text
+    assert f"| all | {len(questions)} | perfect | 1.00 | 1.00 | 1.00 |" in text
+    assert "| Rank (perfect) | Rank (worst) |" in text
+
+
+def test_questions_with_time_load():
+    timed = [q for q in load_questions() if q.needed_at is not None]
+    assert timed, "some questions should say when help is needed"
+    assert all(q.needed_at.day in ("mon", "tue", "wed", "thu", "fri", "sat", "sun") for q in timed)

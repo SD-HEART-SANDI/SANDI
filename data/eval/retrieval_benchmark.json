@@ -1,5 +1,5 @@
 {
-  "note": "ALL QUESTIONS ARE SYNTHETIC. Written for testing search only. Answers point to data/eval/benchmark_resources.json.",
+  "note": "ALL QUESTIONS ARE SYNTHETIC. Written for testing search only. Answers point to data/eval/benchmark_resources.json. 'user_location' is where the person is; 'needed_at' is when they need help (a made-up day and time).",
   "questions": [
     {
       "id": "q01",
@@ -24,7 +24,11 @@
       "question": "I need a place to sleep tonight.",
       "expected_ids": [
         "shelter-001"
-      ]
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "20:00"
+      }
     },
     {
       "id": "q04",
@@ -73,7 +77,11 @@
       "expected_ids": [
         "food-002",
         "food-004"
-      ]
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "18:00"
+      }
     },
     {
       "id": "q10",
@@ -216,7 +224,11 @@
       "question": "I'm a woman and need a safe place to stay tonight.",
       "expected_ids": [
         "shelter-003"
-      ]
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "21:00"
+      }
     },
     {
       "id": "q24",
@@ -240,7 +252,11 @@
       "question": "Where can I eat after 9pm?",
       "expected_ids": [
         "food-004"
-      ]
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "21:30"
+      }
     },
     {
       "id": "q27",
@@ -264,7 +280,11 @@
       "question": "Is there anywhere to get a haircut on Sunday?",
       "expected_ids": [
         "hygiene-005"
-      ]
+      ],
+      "needed_at": {
+        "day": "sun",
+        "time": "11:00"
+      }
     },
     {
       "id": "q30",
