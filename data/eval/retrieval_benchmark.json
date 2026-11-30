@@ -1,0 +1,298 @@
+{
+  "note": "ALL QUESTIONS ARE SYNTHETIC. Written for testing search only. Answers point to data/eval/benchmark_resources.json. 'user_location' is where the person is; 'needed_at' is when they need help (a made-up day and time).",
+  "questions": [
+    {
+      "id": "q01",
+      "type": "direct",
+      "question": "Where can I get a free lunch?",
+      "expected_ids": [
+        "food-001"
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "direct",
+      "question": "Where can I take a shower?",
+      "expected_ids": [
+        "hygiene-001",
+        "hygiene-002"
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "direct",
+      "question": "I need a place to sleep tonight.",
+      "expected_ids": [
+        "shelter-001"
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "20:00"
+      }
+    },
+    {
+      "id": "q04",
+      "type": "direct",
+      "question": "Where can I see a doctor without insurance?",
+      "expected_ids": [
+        "health-001"
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "direct",
+      "question": "Where can I get help applying for CalFresh?",
+      "expected_ids": [
+        "benefits-001"
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "direct",
+      "question": "I lost my ID. How do I get a new one?",
+      "expected_ids": [
+        "benefits-002"
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "direct",
+      "question": "Where can I get help applying for SSI disability benefits?",
+      "expected_ids": [
+        "benefits-003"
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "direct",
+      "question": "Where can I do laundry for free?",
+      "expected_ids": [
+        "hygiene-003"
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "informal",
+      "question": "yo where can i get grub tonight",
+      "expected_ids": [
+        "food-002",
+        "food-004"
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "18:00"
+      }
+    },
+    {
+      "id": "q10",
+      "type": "informal",
+      "question": "need 2 wash up bad, smell rough lol",
+      "expected_ids": [
+        "hygiene-001",
+        "hygiene-002"
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "informal",
+      "question": "my phone dead where can i charge it",
+      "expected_ids": [
+        "other-001"
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "informal",
+      "question": "tooth hurts real bad no insurance",
+      "expected_ids": [
+        "health-003"
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "informal",
+      "question": "got kicked out w my kids where do we go",
+      "expected_ids": [
+        "shelter-002"
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "informal",
+      "question": "feelin real down n need someone to talk to",
+      "expected_ids": [
+        "health-004"
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "informal",
+      "question": "can i get mail somewhere i dont got an address",
+      "expected_ids": [
+        "other-003"
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "geographic",
+      "question": "Is there a food pantry in Barrio Logan?",
+      "expected_ids": [
+        "food-003"
+      ],
+      "user_location": {
+        "place": "Barrio Logan",
+        "latitude": 32.699,
+        "longitude": -117.144
+      }
+    },
+    {
+      "id": "q17",
+      "type": "geographic",
+      "question": "shower near me",
+      "expected_ids": [
+        "hygiene-002"
+      ],
+      "user_location": {
+        "place": "Barrio Logan",
+        "latitude": 32.699,
+        "longitude": -117.144
+      }
+    },
+    {
+      "id": "q18",
+      "type": "geographic",
+      "question": "Is there a clinic close to me?",
+      "expected_ids": [
+        "health-002"
+      ],
+      "user_location": {
+        "place": "Barrio Logan",
+        "latitude": 32.699,
+        "longitude": -117.144
+      }
+    },
+    {
+      "id": "q19",
+      "type": "geographic",
+      "question": "Any shelter in East Village?",
+      "expected_ids": [
+        "shelter-001"
+      ],
+      "user_location": {
+        "place": "East Village",
+        "latitude": 32.712,
+        "longitude": -117.152
+      }
+    },
+    {
+      "id": "q20",
+      "type": "geographic",
+      "question": "Where can I get help with benefits around Columbia?",
+      "expected_ids": [
+        "benefits-001"
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "geographic",
+      "question": "I'm in Golden Hill. Where can I wash my clothes?",
+      "expected_ids": [
+        "hygiene-003"
+      ],
+      "user_location": {
+        "place": "Golden Hill",
+        "latitude": 32.7178,
+        "longitude": -117.1365
+      }
+    },
+    {
+      "id": "q22",
+      "type": "geographic",
+      "question": "food near me",
+      "expected_ids": [
+        "food-001"
+      ],
+      "user_location": {
+        "place": "East Village",
+        "latitude": 32.712,
+        "longitude": -117.152
+      }
+    },
+    {
+      "id": "q23",
+      "type": "constraint",
+      "question": "I'm a woman and need a safe place to stay tonight.",
+      "expected_ids": [
+        "shelter-003"
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "21:00"
+      }
+    },
+    {
+      "id": "q24",
+      "type": "constraint",
+      "question": "I'm a veteran looking for housing help.",
+      "expected_ids": [
+        "shelter-005"
+      ]
+    },
+    {
+      "id": "q25",
+      "type": "constraint",
+      "question": "I'm 70. Is there a lunch program for seniors?",
+      "expected_ids": [
+        "food-006"
+      ]
+    },
+    {
+      "id": "q26",
+      "type": "constraint",
+      "question": "Where can I eat after 9pm?",
+      "expected_ids": [
+        "food-004"
+      ],
+      "needed_at": {
+        "day": "fri",
+        "time": "21:30"
+      }
+    },
+    {
+      "id": "q27",
+      "type": "constraint",
+      "question": "I'm 20 and need a shelter for young people.",
+      "expected_ids": [
+        "shelter-004"
+      ]
+    },
+    {
+      "id": "q28",
+      "type": "constraint",
+      "question": "I have a dog. Where can I get pet food?",
+      "expected_ids": [
+        "other-004"
+      ]
+    },
+    {
+      "id": "q29",
+      "type": "constraint",
+      "question": "Is there anywhere to get a haircut on Sunday?",
+      "expected_ids": [
+        "hygiene-005"
+      ],
+      "needed_at": {
+        "day": "sun",
+        "time": "11:00"
+      }
+    },
+    {
+      "id": "q30",
+      "type": "constraint",
+      "question": "I got a ticket and need free legal help.",
+      "expected_ids": [
+        "benefits-004"
+      ]
+    }
+  ]
+}
