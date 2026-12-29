@@ -1,0 +1,1015 @@
+{
+  "note": "ALL RECORDS ARE SYNTHETIC. Made-up places for testing search only. Not real services.",
+  "resources": [
+    {
+      "id": "food-001",
+      "name": "Sample East Village Community Kitchen (hot lunch)",
+      "category": "food",
+      "latitude": 32.7125,
+      "longitude": -117.153,
+      "address": "10 Example St, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "11:00",
+          "closes": "13:00"
+        },
+        {
+          "day": "tue",
+          "opens": "11:00",
+          "closes": "13:00"
+        },
+        {
+          "day": "wed",
+          "opens": "11:00",
+          "closes": "13:00"
+        },
+        {
+          "day": "thu",
+          "opens": "11:00",
+          "closes": "13:00"
+        },
+        {
+          "day": "fri",
+          "opens": "11:00",
+          "closes": "13:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-002",
+      "name": "Sample Gaslamp Soup Line (dinner)",
+      "category": "food",
+      "latitude": 32.711,
+      "longitude": -117.16,
+      "address": "20 Example Ave, Gaslamp, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "tue",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "wed",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "thu",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "fri",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "sat",
+          "opens": "17:00",
+          "closes": "19:00"
+        },
+        {
+          "day": "sun",
+          "opens": "17:00",
+          "closes": "19:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-003",
+      "name": "Sample Barrio Logan Food Pantry (groceries to take home)",
+      "category": "food",
+      "latitude": 32.698,
+      "longitude": -117.143,
+      "address": "30 Example Blvd, Barrio Logan, San Diego, CA",
+      "hours": [
+        {
+          "day": "tue",
+          "opens": "09:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "thu",
+          "opens": "09:00",
+          "closes": "12:00"
+        }
+      ],
+      "eligibility": "San Diego County residents",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-004",
+      "name": "Sample Late Night Meal Van",
+      "category": "food",
+      "latitude": 32.708,
+      "longitude": -117.165,
+      "address": "40 Example Way, Marina, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "tue",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "wed",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "thu",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "fri",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "sat",
+          "opens": "21:00",
+          "closes": "23:30"
+        },
+        {
+          "day": "sun",
+          "opens": "21:00",
+          "closes": "23:30"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-005",
+      "name": "Sample Sherman Heights Breakfast Program",
+      "category": "food",
+      "latitude": 32.711,
+      "longitude": -117.14,
+      "address": "50 Example St, Sherman Heights, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "tue",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "wed",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "thu",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "fri",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "sat",
+          "opens": "07:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "sun",
+          "opens": "07:00",
+          "closes": "09:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-006",
+      "name": "Sample Senior Lunch Club",
+      "category": "food",
+      "latitude": 32.722,
+      "longitude": -117.158,
+      "address": "60 Example Ave, Cortez, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "11:30",
+          "closes": "13:00"
+        },
+        {
+          "day": "wed",
+          "opens": "11:30",
+          "closes": "13:00"
+        },
+        {
+          "day": "fri",
+          "opens": "11:30",
+          "closes": "13:00"
+        }
+      ],
+      "eligibility": "Adults 60 and older",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-007",
+      "name": "Sample Weekend Grocery Giveaway",
+      "category": "food",
+      "latitude": 32.718,
+      "longitude": -117.137,
+      "address": "70 Example Blvd, Golden Hill, San Diego, CA",
+      "hours": [
+        {
+          "day": "sat",
+          "opens": "10:00",
+          "closes": "13:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "food-008",
+      "name": "Sample Sunday Community Meal",
+      "category": "food",
+      "latitude": 32.718,
+      "longitude": -117.167,
+      "address": "80 Example Way, Columbia, San Diego, CA",
+      "hours": [
+        {
+          "day": "sun",
+          "opens": "12:00",
+          "closes": "14:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "shelter-001",
+      "name": "Sample East Village Overnight Shelter",
+      "category": "shelter",
+      "latitude": 32.7135,
+      "longitude": -117.15,
+      "address": "110 Example St, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "tue",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "wed",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "thu",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "fri",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "sat",
+          "opens": "18:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "sun",
+          "opens": "18:00",
+          "closes": "07:00"
+        }
+      ],
+      "eligibility": "Adults 18 and older",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "shelter-002",
+      "name": "Sample Family Shelter",
+      "category": "shelter",
+      "latitude": 32.71,
+      "longitude": -117.1415,
+      "address": "120 Example Ave, Sherman Heights, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "tue",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "wed",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "thu",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "fri",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "sat",
+          "opens": "17:00",
+          "closes": "08:00"
+        },
+        {
+          "day": "sun",
+          "opens": "17:00",
+          "closes": "08:00"
+        }
+      ],
+      "eligibility": "Families with children",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "shelter-003",
+      "name": "Sample Women's Safe Night Shelter",
+      "category": "shelter",
+      "latitude": 32.723,
+      "longitude": -117.16,
+      "address": "130 Example Blvd, Cortez, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "tue",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "wed",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "thu",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "fri",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "sat",
+          "opens": "19:00",
+          "closes": "07:00"
+        },
+        {
+          "day": "sun",
+          "opens": "19:00",
+          "closes": "07:00"
+        }
+      ],
+      "eligibility": "Women 18 and older",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "shelter-004",
+      "name": "Sample Youth Drop-In Shelter",
+      "category": "shelter",
+      "latitude": 32.717,
+      "longitude": -117.135,
+      "address": "140 Example Way, Golden Hill, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "tue",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "wed",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "thu",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "fri",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "sat",
+          "opens": "16:00",
+          "closes": "09:00"
+        },
+        {
+          "day": "sun",
+          "opens": "16:00",
+          "closes": "09:00"
+        }
+      ],
+      "eligibility": "Young people ages 18 to 24",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "shelter-005",
+      "name": "Sample Veterans Housing Center",
+      "category": "shelter",
+      "latitude": 32.7075,
+      "longitude": -117.163,
+      "address": "150 Example St, Marina, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "day": "tue",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "day": "wed",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "day": "thu",
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "day": "fri",
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "eligibility": "Veterans",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-001",
+      "name": "Sample Walk-In Clinic",
+      "category": "health",
+      "latitude": 32.714,
+      "longitude": -117.1545,
+      "address": "210 Example Ave, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "day": "tue",
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "day": "wed",
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "day": "thu",
+          "opens": "08:00",
+          "closes": "16:00"
+        },
+        {
+          "day": "fri",
+          "opens": "08:00",
+          "closes": "16:00"
+        }
+      ],
+      "eligibility": "Anyone, with or without insurance",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-002",
+      "name": "Sample Mobile Health Van",
+      "category": "health",
+      "latitude": 32.699,
+      "longitude": -117.1445,
+      "address": "220 Example Blvd, Barrio Logan, San Diego, CA",
+      "hours": [
+        {
+          "day": "sat",
+          "opens": "10:00",
+          "closes": "14:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-003",
+      "name": "Sample Dental Care Day",
+      "category": "health",
+      "latitude": 32.7105,
+      "longitude": -117.159,
+      "address": "230 Example Way, Gaslamp, San Diego, CA",
+      "hours": [
+        {
+          "day": "wed",
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "eligibility": "Adults without dental insurance",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-004",
+      "name": "Sample Mental Health Drop-In Center",
+      "category": "health",
+      "latitude": 32.719,
+      "longitude": -117.166,
+      "address": "240 Example St, Columbia, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "tue",
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "wed",
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "thu",
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "fri",
+          "opens": "10:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "sat",
+          "opens": "10:00",
+          "closes": "18:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-005",
+      "name": "Sample Recovery Support Meeting",
+      "category": "health",
+      "latitude": 32.7115,
+      "longitude": -117.1395,
+      "address": "250 Example Ave, Sherman Heights, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "tue",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "wed",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "thu",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "fri",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "sat",
+          "opens": "19:00",
+          "closes": "20:30"
+        },
+        {
+          "day": "sun",
+          "opens": "19:00",
+          "closes": "20:30"
+        }
+      ],
+      "eligibility": "Anyone working on alcohol or drug recovery",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "health-006",
+      "name": "Sample Foot Care and Wound Clinic",
+      "category": "health",
+      "latitude": 32.7225,
+      "longitude": -117.159,
+      "address": "260 Example Blvd, Cortez, San Diego, CA",
+      "hours": [
+        {
+          "day": "thu",
+          "opens": "13:00",
+          "closes": "16:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "hygiene-001",
+      "name": "Sample East Village Shower Station",
+      "category": "hygiene",
+      "latitude": 32.713,
+      "longitude": -117.152,
+      "address": "310 Example St, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "07:00",
+          "closes": "11:00"
+        },
+        {
+          "day": "thu",
+          "opens": "07:00",
+          "closes": "11:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "hygiene-002",
+      "name": "Sample Barrio Logan Shower Trailer",
+      "category": "hygiene",
+      "latitude": 32.6985,
+      "longitude": -117.142,
+      "address": "320 Example Ave, Barrio Logan, San Diego, CA",
+      "hours": [
+        {
+          "day": "sat",
+          "opens": "08:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "sun",
+          "opens": "08:00",
+          "closes": "12:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "hygiene-003",
+      "name": "Sample Free Laundry Day",
+      "category": "hygiene",
+      "latitude": 32.7175,
+      "longitude": -117.136,
+      "address": "330 Example Blvd, Golden Hill, San Diego, CA",
+      "hours": [
+        {
+          "day": "wed",
+          "opens": "09:00",
+          "closes": "15:00"
+        }
+      ],
+      "eligibility": "Adults 18 and older",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "hygiene-004",
+      "name": "Sample Public Restroom Station",
+      "category": "hygiene",
+      "latitude": 32.7115,
+      "longitude": -117.161,
+      "address": "340 Example Way, Gaslamp, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "tue",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "wed",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "thu",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "fri",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "sat",
+          "opens": "06:00",
+          "closes": "22:00"
+        },
+        {
+          "day": "sun",
+          "opens": "06:00",
+          "closes": "22:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "hygiene-005",
+      "name": "Sample Free Haircut Clinic",
+      "category": "hygiene",
+      "latitude": 32.7085,
+      "longitude": -117.164,
+      "address": "350 Example St, Marina, San Diego, CA",
+      "hours": [
+        {
+          "day": "sun",
+          "opens": "10:00",
+          "closes": "14:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "benefits-001",
+      "name": "Sample Benefits Help Desk (CalFresh and Medi-Cal)",
+      "category": "benefits",
+      "latitude": 32.7185,
+      "longitude": -117.1655,
+      "address": "410 Example Ave, Columbia, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "08:30",
+          "closes": "17:00"
+        },
+        {
+          "day": "tue",
+          "opens": "08:30",
+          "closes": "17:00"
+        },
+        {
+          "day": "wed",
+          "opens": "08:30",
+          "closes": "17:00"
+        },
+        {
+          "day": "thu",
+          "opens": "08:30",
+          "closes": "17:00"
+        },
+        {
+          "day": "fri",
+          "opens": "08:30",
+          "closes": "17:00"
+        }
+      ],
+      "eligibility": "Anyone applying for CalFresh or Medi-Cal",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "benefits-002",
+      "name": "Sample ID Replacement Clinic",
+      "category": "benefits",
+      "latitude": 32.7128,
+      "longitude": -117.154,
+      "address": "420 Example Blvd, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "tue",
+          "opens": "13:00",
+          "closes": "16:00"
+        }
+      ],
+      "eligibility": "Anyone who needs a replacement ID or birth certificate",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "benefits-003",
+      "name": "Sample Disability Benefits Help (SSI and SSDI)",
+      "category": "benefits",
+      "latitude": 32.7228,
+      "longitude": -117.1575,
+      "address": "430 Example Way, Cortez, San Diego, CA",
+      "hours": [
+        {
+          "day": "thu",
+          "opens": "09:00",
+          "closes": "12:00"
+        }
+      ],
+      "eligibility": "Anyone applying for SSI or SSDI",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "benefits-004",
+      "name": "Sample Legal Aid Table",
+      "category": "benefits",
+      "latitude": 32.7105,
+      "longitude": -117.141,
+      "address": "440 Example St, Sherman Heights, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "13:00",
+          "closes": "16:00"
+        }
+      ],
+      "eligibility": "Anyone with a ticket, warrant, or eviction question",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "other-001",
+      "name": "Sample Phone Charging Spot",
+      "category": "other",
+      "latitude": 32.7112,
+      "longitude": -117.1595,
+      "address": "510 Example Ave, Gaslamp, San Diego, CA",
+      "hours": [],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "other-002",
+      "name": "Sample Free Wi-Fi and Computer Room",
+      "category": "other",
+      "latitude": 32.7182,
+      "longitude": -117.1665,
+      "address": "520 Example Blvd, Columbia, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "tue",
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "wed",
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "thu",
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "day": "fri",
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "eligibility": "Anyone",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "other-003",
+      "name": "Sample Mail and Storage Locker Service",
+      "category": "other",
+      "latitude": 32.7132,
+      "longitude": -117.1535,
+      "address": "530 Example Way, East Village, San Diego, CA",
+      "hours": [
+        {
+          "day": "mon",
+          "opens": "08:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "tue",
+          "opens": "08:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "wed",
+          "opens": "08:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "thu",
+          "opens": "08:00",
+          "closes": "12:00"
+        },
+        {
+          "day": "fri",
+          "opens": "08:00",
+          "closes": "12:00"
+        }
+      ],
+      "eligibility": "Anyone without a home address",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    },
+    {
+      "id": "other-004",
+      "name": "Sample Pet Food and Vet Care Table",
+      "category": "other",
+      "latitude": 32.6982,
+      "longitude": -117.1435,
+      "address": "540 Example St, Barrio Logan, San Diego, CA",
+      "hours": [
+        {
+          "day": "sun",
+          "opens": "09:00",
+          "closes": "12:00"
+        }
+      ],
+      "eligibility": "Anyone with a pet",
+      "source": "Synthetic benchmark data (not a real service)",
+      "last_verified": "2026-11-01"
+    }
+  ]
+}
