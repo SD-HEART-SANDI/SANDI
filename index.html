@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | AI-SMS: SANDI</title>
+  <meta name="description" content="SANDI helps San Diegans find food, shelter, healthcare, and more by text.">
+  <link rel="icon" href="images/sandi-mascot.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" aria-expanded="false">Menu</button>
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="dark.html">DARK</a></li>
+      <li><a href="index.html#challenges">Target Challenges</a></li>
+      <li><a href="index.html#how">How SANDI Works</a></li>
+      <li><a href="index.html#network">Our Network</a></li>
+      <li><a href="index.html#demo">Demo</a></li>
+      <li><a href="index.html#system">System Details</a></li>
+      <li><a href="index.html#roadmap">Project Roadmap</a></li>
+      <li><a href="index.html#team">Team Info</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap chat">
+        <div class="bubble you intro"><img src="images/sandi-mascot.png" alt="SANDI, a yellow sea lion mascot wearing a headset"><h1>Hi 👋 I am SANDI.</h1></div>
+        <p class="bubble me big">I help San Diegans find food, shelter, healthcare, and more by text.</p>
+        <p class="bubble you big">Just tell me what you need. I'll find help near you.</p>
+        <p class="bubble me big">I can also help you in your language!</p>
+        <div class="pair">
+          <p class="bubble you" lang="tl">Matutulungan din kita sa iyong wika</p>
+          <p class="bubble me" lang="es">También puedo ayudarte en tu idioma.</p>
+        </div>
+        <div class="bubble me about"><img src="images/sandi-mascot.png" alt=""><p>A human-centered communication system that uses <b>artificial intelligence</b> and <b>SMS</b> technology to provide accessible, real-time support, resource navigation, and emergency guidance</p></div>
+        <div class="pair">
+          <p class="bubble you" lang="vi">Tôi cũng có thể giúp bạn bằng ngôn ngữ của bạn.</p>
+          <p class="bubble me" lang="zh">我也可以用您的语言帮助您。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" id="challenges"><div class="wrap"><h2>Finding help shouldn't be this hard.</h2></div></div>
+    <section>
+      <div class="wrap three problems">
+        <div><div class="icon"><img src="images/icon-phone.svg" alt=""></div><h3>Phone trees and hold times</h3><p>Calling for resources means waiting on hold, navigating a menu, and hoping you have time. Many people don't.</p></div>
+        <div><div class="icon"><img src="images/icon-systems.svg" alt=""></div><h3>Systems that don't talk to each other</h3><p>Resources Exist but each system has its own database. Residents have to navigate all of them separately.</p></div>
+        <div><div class="icon"><img src="images/icon-digital.svg" alt=""></div><h3>Digital channels haven't kept pace</h3><p>Most San Diegans expect to find services the way they find everything else — by texting, searching, or chatting.</p></div>
+      </div>
+    </section>
+
+    <section class="green" id="how">
+      <div class="wrap"><h2>How SANDI Works</h2>
+      <p>Users interact with the system through SMS, where AI processes real-time contextual and community data to deliver personalized guidance while simultaneously updating a shared dashboard for public awareness and response coordination.</p></div>
+    </section>
+    <section class="slides" aria-label="How SANDI works slideshow">
+      <div class="track" tabindex="0">
+        <div class="slide"><h2>System Overview</h2><p>San Diego has more than 6,000 community resources. SANDI helps people find the one they need — by text or by chat.</p><img src="images/system-overview.png" alt="SMS to backend to intelligence engine to dashboard, pairing a unified communication engine with a public dashboard"></div>
+        <div class="slide"><h2>SYSTEM CORE COMPONENTS</h2><img src="images/system-core-components.png" alt="Three layers, Conversation, System and Network, with arrows passing both ways between them"></div>
+      </div>
+      <button class="arrow prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow next" type="button" aria-label="Next slide">&#8250;</button>
+      <div class="dots"></div>
+    </section>
+
+    <section class="who" id="network">
+      <div class="wrap"><h2>Who SANDI Is For</h2>
+        <p class="lead">Here are a few of the San Diegans SANDI is designed to reach.</p>
+        <div class="three">
+          <div class="person"><img src="images/maria.jpg" alt="Woman carrying a small child on her back"><h3><b>Maria</b>, Single Mom Working 2 Jobs</h3><p><b>How SANDI helps:</b> Maria can text for help any time — between shifts, on the bus, after the kids are asleep and get a real answer, not a phone tree.</p></div>
+          <div class="person"><img src="images/james.jpg" alt="Portrait of an older man with a gray beard"><h3><b>James</b>, Unhoused Veteran with No Smartphone</h3><p><b>How SANDI helps:</b> SMS works on any phone, even a flip phone. One conversation, in plain language, points James to the right first step.</p></div>
+          <div class="person"><img src="images/brianna.jpg" alt="Smiling woman standing outdoors with her hands together"><h3><b>Brianna</b>, Church Outreach Coordinator</h3><p><b>How SANDI helps:</b> SANDI listens, too. Trusted community partners like Brianna can text in updates, helping the resource database stay current for people in need.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="meet" id="demo">
+      <div class="wrap"><div class="meet-head"><img src="images/sandi-mascot.png" alt=""><h2>Meet SANDI.</h2></div>
+        <div class="stage"><div class="phone"><video controls playsinline preload="metadata" poster="images/demo-poster.jpg" aria-label="Screen recording of a text conversation with SANDI"><source src="videos/sandi-demo.mp4" type="video/mp4"></video></div></div>
+      </div>
+    </section>
+
+    <section class="slides" id="system" aria-label="System details slideshow">
+      <div class="track" tabindex="0">
+        <div class="slide"><h2>The Coversation Pipeline</h2><img src="images/conversation-pipeline.png" alt="Diagram. Inquiries and demands split into keywords, alerts, and questions about rights, with sample text conversations for directional guidance, climate resistance, personal development, and turning bureaucracy into plain language."></div>
+        <div class="slide"><h2>System: Firelink Modeling</h2><video controls playsinline preload="metadata" poster="images/firelink-poster.jpg" aria-label="Firelink modeling video"><source src="videos/firelink-modeling.mp4" type="video/mp4"></video></div>
+        <div class="slide"><h2>The Network Pipeline</h2><img src="images/network-pipeline.png" alt="Three access levels: public users by SMS with no login, community providers with a simple dashboard login, and verified admins with a verified account. Includes a mock admin dashboard and a sample food pantry text. Motto: people helping people through AI."></div>
+      </div>
+      <button class="arrow prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow next" type="button" aria-label="Next slide">&#8250;</button>
+      <div class="dots"></div>
+    </section>
+
+    <section class="road" id="roadmap">
+      <div class="wrap"><h2>Project Roadmap</h2></div>
+      <div class="road-bg"><div class="wrap three">
+        <div class="step"><span>1</span><h3>Research and Proposal</h3><ul><li>Conduct literature review and gain understanding on existing systems and gaps</li><li>Organize all existing information of the project</li><li>Define target challenge and population</li><li>Design use case and research questions</li></ul></div>
+        <div class="step"><span>2</span><h3>Adaptation and Implementation</h3><ul><li>Leverage off Firelink architecture as technical model and adapt towards the project’s scope</li><li>Integrate with a realistic hotline number</li><li>Develop SMS endpoint, backend pipeline, RAG retrieval, and recommendation logic</li></ul></div>
+        <div class="step"><span>3</span><h3>Testing and Evaluation</h3><ul><li>Test with open-source or real-time data sets</li><li>User testing</li><li>Partnership</li><li>Outreach</li><li>Collaboration</li></ul></div>
+      </div></div>
+    </section>
+
+    <section id="team">
+      <div class="wrap"><h2>Behind SANDI</h2>
+        <p class="lead">An SDSU student team researching how people can help and care for one another through technology and intelligent infrastructure.</p>
+        <div class="team">
+          <div class="member"><img src="images/gabriela-fernandez.jpg" alt="Dr. Gabriela Fernandez"><div><h3>Dr. Gabriela Fernandez</h3>San Diego State University<br>Department of Geography</div></div>
+          <div class="member"><img src="images/sebastian-falcon.jpg" alt="Sebastian Falcon"><div><h3>Sebastian Falcon</h3>San Diego State University<br>Masters of Big Data Analytics</div></div>
+          <div class="member"><img src="images/dolphin-tran.jpg" alt="Tue(Dolphin) Tran"><div><h3>Tue(Dolphin) Tran</h3>San Diego State University<br>Undergraduate in Computer Science</div></div>
+          <div class="member"><img src="images/xiangyi-zhu.png" alt="Xiangyi Zhu"><div><h3>Xiangyi Zhu</h3>San Diego State University<br>PhD. in Geography</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div><h2>Leave us a message and we'll get back to you.</h2><img src="images/sandi-mascot.png" alt=""></div>
+        <!-- To turn this form on, put your form service address in action="", for example from Formspree. -->
+        <form action="" method="post">
+          <label>First Name<input name="first-name" autocomplete="given-name"></label>
+          <label>Last Name<input name="last-name" autocomplete="family-name"></label>
+          <label>Email *<input name="email" type="email" required autocomplete="email"></label>
+          <label>Subject<input name="subject"></label>
+          <label>Type your message here...<textarea name="message" rows="4"></textarea></label>
+          <button disabled>Submit</button>
+          <p class="note">This form is not accepting messages yet.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>SANDI, San Diego, CA, USA</footer>
+</body>
+</html>
