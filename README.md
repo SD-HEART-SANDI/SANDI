@@ -1,7 +1,5 @@
 # SANDI
 
-**Support and Navigation through Digital Intelligence**
-
 *A human-centered AI-SMS approach to spatial and information accessibility for people experiencing homelessness.*
 
 ---
