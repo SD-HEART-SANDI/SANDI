@@ -39,6 +39,7 @@ GitHub Issue:
 Technical Documentation:
 
 """
+
 from dataclasses import dataclass
 from system.models.documents import TextChunk
 
@@ -52,20 +53,20 @@ class KnowledgeItem:
     summary: str | None 
     text: TextChunk | None 
 
-@property # a built-in function that returns an object of the property class
-def searchable_text(self) -> str:
-    """
-    Return searchable content independently of
-    the original knowledge domain
-    """
-    if self.text is not None:
-        content = self.text.text #return texh chunk's text
-    else:
-        content = self.summary
+    @property # a built-in function that returns an object of the property class
+    def searchable_text(self) -> str: #Determine which stored content to return
+        """
+        Return searchable content independently of
+        the original knowledge domain
+        """
+        if self.text is not None:
+            content = self.text.text #return texh chunk's text
+        else:
+            content = self.summary
 
-    if content is None or not content.strip():
-        raise ValueError(
-            f"KnowledgeItem {self.id} has no searchable content"
-        )
+        if content is None or not content.strip():
+            raise ValueError(
+                f"KnowledgeItem {self.id} has no searchable content"
+            )
 
-    return content
+        return content
