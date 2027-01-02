@@ -697,6 +697,18 @@ Research authorship and publication contributions are determined separately from
 
 ---
 
+## 20. AI Usage and Development Transparency
+
+SANDI incorporates AI-assisted development practices to support
+implementation, testing, documentation, and research exploration.
+
+All AI-assisted contributions remain subject to human review,
+verification, and appropriate validation.
+
+See [AI Usage and Development Transparency](docs/AI_USAGE.md)
+for development classifications, review procedures, ethical
+considerations, and research integrity guidelines.
+
 ## 19. License
 
 SANDI is currently under active research and development.
