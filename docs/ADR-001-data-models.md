@@ -22,6 +22,8 @@ Establish a shared `searchable_text` property within the KnowledgeItem model to 
 
 Initially maintain separate document and resource vector indexes using the same VectorDatabase implementation. Apply spatial contextualization specifically to resource retrieval and integrate retrieved evidence during context construction.
 
+Document and resource knowledge were intentionally maintained as separate data representations to preserve their domain-specific properties. A shared computed property was introduced within the KnowledgeItem model to standardize searchable-text access without duplicating stored content. Thirteen unit test cases successfully validated content selection, invalid-content handling, and metadata preservation, supporting the architectural feasibility of shared downstream indexing.
+
 ## Alternatives Considered
 
 | Alternative | Assessment |

@@ -54,6 +54,15 @@ Limitations
 - Does not validate geographic information.
 - Does not require external models or network access.
 
+Development Transparency
+------------------------
+Development: AI-assisted refactoring and test generation
+AI Tool: OpenAI ChatGPT
+Human Reviewer: Tue (Dolphin) Tran
+Review Status: Pending
+Validation Status: Pending
+Policy: docs/AI_USAGE.md
+
 References
 ----------
 - GitHub issue:

@@ -60,7 +60,7 @@ class KnowledgeItem:
         the original knowledge domain
         """
         if self.text is not None:
-            content = self.text.text #return texh chunk's text
+            content = self.text.text #return text chunk's text
         else:
             content = self.summary
 

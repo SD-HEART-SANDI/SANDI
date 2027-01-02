@@ -40,9 +40,20 @@ class VectorDatabase:
         #VALIDATION PASSED
         if len(knowledge_items) != embedding_matrix.shape[0]: #VALIDATION: Unequal vectors by comparing rows
             raise ValueError("VALUE ERROR: Knowledge items list and embedding matrix is inequal")
-    
-        #for-loop for set comprehension to create a new set containing id of every list object - automatically remove duplicates   
+
+        # VALIDATION: Nonempty embedding dimension
+        if embedding_matrix.shape[1] == 0:
+            raise ValueError(
+                "VECTOR DB: Embedding dimension cannot be zero"
+            )
+
+        # VALIDATION: Finite numerical values
+        if not np.isfinite(embedding_matrix).all():
+            raise ValueError(
+                "VECTOR DB: Embeddings contain non-finite values"
+            )
         
+        #for-loop for set comprehension to create a new set containing id of every list object - automatically remove duplicates   
         existing_knowledge_ids = {item.id for item in self._knowledge_items} 
         print(f"Existing Knowledge IDs: {existing_knowledge_ids}")
         incoming_knowledge_ids = {item.id for item in knowledge_items}
@@ -61,8 +72,8 @@ class VectorDatabase:
 
         if not self._knowledge_items: # if knowledge items list is empty
                 print(f"Knowledge items list is empty. Initializing Now.")
-                self._knowledge_items = knowledge_items  
-                self._embedding_matrix = embedding_matrix
+                self._knowledge_items = list(knowledge_items)  #Create an independent list container
+                self._embedding_matrix = embedding_matrix.copy() #Create an independent NumPy array
                 return
 
         #Error and Validation: Embedding Matrix  - checking embedding dimension
@@ -95,7 +106,7 @@ class VectorDatabase:
     """
     def clear_db(self):
         self._knowledge_items.clear() #removes all items
-        self._embedding_matrix = np.array([]) #reassign to an empty array
+        self._embedding_matrix = None # reassign to default state
 
     """
     def search(): Accept one query vector and return the top-k most similar KnowledgeItems as RetrievalResults.
