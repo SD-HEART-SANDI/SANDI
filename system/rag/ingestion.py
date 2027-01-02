@@ -1,12 +1,60 @@
-#Purpose: Load and extract text
+
 """
-File Name: ingestion.py
-Goals:
--read and extract PDF files
--attach source metadata
--reject unsupported files
--Accept a local PDF path and return a Document object containing extracted pages.
--return structured document objects
+File: system/rag/ingestion.py
+Component: The System
+Task ID: AI-002
+Milestone: MS-01
+Author: Tue (Dolphin) Tran
+
+Purpose
+-------
+Extract text from PDF documents and construct structured
+Document objects for downstream knowledge processing.
+
+Design
+------
+Hybrid ingestion approach:
+- Caller-supplied document metadata.
+- Automatic page-level text extraction using PyMuPDF.
+- Preservation of document and page provenance.
+
+Input
+-----
+- PDF file path.
+- Document identifier and title.
+- Organization and optional publication metadata.
+- Optional program and category information.
+
+Output
+------
+Document object containing document metadata and
+a collection of DocumentPage objects.
+
+Dependencies
+------------
+- pathlib
+- pymupdf
+- system.models.documents
+
+Validation
+----------
+Run from the repository root:
+
+    python -m pytest tests/test_ingestion.py -v
+
+Limitations
+-----------
+- PDF-based ingestion.
+- OCR for scanned documents is not currently supported.
+- Extracted text quality depends on the source document.
+
+References
+----------
+GitHub Issue:
+https://github.com/SD-HEART-SANDI/SANDI/issues/20
+
+Technical Documentation:
+https://pymupdf.readthedocs.io/
 """
 
 import pymupdf, pathlib
